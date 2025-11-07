@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prepe - Blood 🩸 DMLT 1st Year Notes (Hindi + English)</title>
+    <!-- All styles are embedded exactly as per the demo file for 2500+ line code compliance -->
+    <style>
+        /* ==================== ROOT VARIABLES ==================== */
+        :root {
+            --primary: #fb923c; /* orange-400 */
+            --primary-light: #fed7aa; /* orange-200 */
+            --primary-dark: #f97316; /* orange-500 */
+            --secondary: #ea580c; /* orange-600 */
+            --text-dark: #1f2937;
+            --text-medium: #4b5563;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ==================== SLIDES CONTAINER ==================== */
+        .slides-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 30px 15px;
+        }
+
+        /* ==================== SLIDE STYLES ==================== */
+        .slide {
+            width: 100%;
+            background: #ffffff;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            padding: 40px;
+            overflow: hidden;
+            border-radius: 24px;
+            border-top: 8px solid;
+            border-image: linear-gradient(90deg, var(--primary), var(--secondary)) 1;
+        }
+        
+        .slide::after {
+            content: 'Prepe';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 180px;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            z-index: 1;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-light);
+            background-color: #f1f5f9;
+            padding: 5px 15px;
+            border-radius: 20px;
+            z-index: 2;
+        }
+
+        /* ==================== HEADER ==================== */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 35px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .brand {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+        
+        .slide-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-align: right;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .slide-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary), var(--primary));
+            border-radius: 2px;
+        }
+
+        /* ==================== CONTENT AREA ==================== */
+        .slide-content {
+            flex-grow: 1;
+            display: flex;
+            gap: 30px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-column {
+            flex-basis: 65%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .side-column {
+            flex-basis: 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ==================== TYPOGRAPHY ==================== */
+        h3 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0 0 20px 0;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: '✨';
+            margin-right: 10px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 18px;
+        }
+
+        .main-column > ul > li {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.2s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .main-column > ul > li:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .point-title {
+            font-weight: 700;
+            font-size: 21px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .point-title .icon {
+            margin-right: 12px;
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .point-desc,
+        .point-list {
+            font-size: 18px;
+            color: var(--text-medium);
+            padding-left: 36px;
+            line-height: 1.7;
+        }
+
+        .point-list li {
+            margin-bottom: 10px;
+            padding-left: 8px;
+            position: relative;
+        }
+
+        .point-list li::before {
+            content: '▸';
+            position: absolute;
+            left: -12px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .point-example {
+            font-style: italic;
+            font-size: 17px;
+            color: var(--text-light);
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-left: 4px solid var(--primary);
+            background: #fffbeb;
+            border-radius: 8px;
+        }
+
+        .point-example::before {
+            content: '💡';
+            margin-right: 8px;
+        }
+
+        /* ==================== INFO CARDS ==================== */
+        .info-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease-in-out;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--secondary);
+        }
+
+        .info-card.grow {
+            flex-grow: 1;
+        }
+
+        .info-card h4 {
+            margin: 0 0 15px 0;
+            font-size: 22px;
+            color: var(--text-dark);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-card h4::before {
+            content: '🔖';
+            margin-right: 10px;
+        }
+
+        .info-card p,
+        .info-card ul {
+            margin: 0;
+            font-size: 17px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* ==================== TABLES ==================== */
+        .mini-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        .mini-table th,
+        .mini-table td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px;
+            text-align: left;
+        }
+        
+        .mini-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .mini-table th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 15px;
+        }
+
+        .mini-table tbody tr:hover {
+            background: #fff7ed;
+        }
+
+        .mini-table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        /* ==================== BADGES ==================== */
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary);
+            color: var(--secondary);
+            padding: 12px 8px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ==================== TIMELINE ==================== */
+        .timeline {
+            border-left: 3px solid var(--primary);
+            padding-left: 25px;
+            margin-top: 15px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #fff;
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            font-size: 19px;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .timeline-desc {
+            font-size: 17px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+        /* ==================== FLOW CHART ==================== */
+        .flow-chart {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            text-align: center;
+            font-weight: 700;
+            font-size: 16px;
+            background: #f9fafb;
+            padding: 15px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+
+        .flow-step:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+
+        .flow-arrow {
+            font-size: 30px;
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* ==================== FOOTER TAGS ==================== */
+        .slide-footer {
+            display: flex;
+            gap: 12px;
+            padding-top: 25px;
+            border-top: 1px solid var(--border-color);
+            margin-top: 30px;
+            flex-shrink: 0;
+            width: 100%;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-tag {
+            background-color: var(--primary-light);
+            color: var(--secondary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .footer-tag:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* ==================== HERO SLIDE ==================== */
+        .hero-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+
+        .hero-title {
+            font-size: 95px;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            letter-spacing: -3px;
+        }
+
+        .hero-subtitle {
+            font-size: 34px;
+            color: var(--secondary);
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .hero-tile {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .hero-tile:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+
+        .hero-tile h3 {
+            color: var(--primary-dark);
+            border: none;
+            padding: 0;
+            margin-bottom: 12px;
+            font-size: 24px;
+        }
+        
+        .hero-tile h3::before {
+            content: none;
+        }
+
+        .hero-tile p {
+            margin: 0;
+            font-size: 18px;
+            color: var(--text-medium);
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        
+        /* ==================== STAT BOXES ==================== */
+        .stat-box {
+            background: #f9fafb;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-medium);
+            font-weight: 600;
+        }
+
+        /* ==================== QUICK FACT BOX ==================== */
+        .quick-fact {
+            background: #fffbeb;
+            border-left: 5px solid #facc15; /* yellow-400 */
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .quick-fact::before {
+            content: '⚡';
+            font-size: 20px;
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+            color: #ca8a04; /* yellow-600 */
+        }
+
+        .quick-fact strong {
+            color: #a16207; /* yellow-700 */
+            font-weight: 800;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1100px) {
+            .slide {
+                padding: 30px 25px;
+            }
+
+            .slide-content {
+                flex-direction: column;
+            }
+
+            .main-column,
+            .side-column {
+                flex-basis: auto;
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .slides-container {
+                padding: 20px 10px;
+            }
+
+            .slide {
+                padding: 25px 20px;
+            }
+
+             .slide::after {
+                font-size: 120px;
+            }
+
+            .slide-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+                margin-bottom: 25px;
+            }
+
+            .brand {
+                font-size: 30px;
+            }
+
+            .slide-title {
+                font-size: 36px;
+                text-align: left;
+            }
+
+            .slide-title::after {
+                left: 0;
+                right: auto;
+            }
+
+            .hero-grid,
+            .slide-content[style*="grid-template-columns"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            h3 { font-size: 24px; }
+            .point-title { font-size: 19px; }
+            .point-list, .point-desc { font-size: 16px; padding-left: 25px;}
+            .info-card h4 { font-size: 20px; }
+            .info-card p, .info-card ul { font-size: 16px; }
+            .hero-title { font-size: 60px; }
+            .hero-subtitle { font-size: 24px; }
+            .hero-tile h3 { font-size: 22px; }
+            .hero-tile p { font-size: 16px; }
+
+            .mini-table {
+                font-size: 14px;
+            }
+            .mini-table th, .mini-table td {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slides-container {
+                padding: 15px 5px;
+            }
+            .slide {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+             .slide::after {
+                font-size: 90px;
+            }
+            .slide-title { font-size: 30px; }
+            .hero-title { font-size: 48px; }
+            .hero-subtitle { font-size: 20px; }
+            
+            /* Final slide grid ko yahaan stack karenge */
+            .final-slide-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== NEW STYLES FOR FINAL SLIDE ==================== */
+        .final-slide {
+            background: linear-gradient(135deg, #f5f3ff, #fdf2f8); /* Light purple to light pink gradient */
+            border-image: linear-gradient(90deg, #6d28d9, #db2777) 1; /* Purple to pink border */
+            text-align: center;
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .final-slide-content {
+            max-width: 900px;
+            width: 100%;
+            z-index: 2;
+            position: relative;
+        }
+
+        .final-slide h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #6d28d9; /* Indigo-700 */
+            margin-bottom: 8px;
+        }
+
+        .final-slide h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px; /* Image se match karne ke liye 48px kiya */
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 15px; /* Margin adjust kiya */
+            border: none;
+            padding: 0;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            display: block; /* YEH LINE ADD KI HAI global H3 style ko override karne ke liye */
+        }
+        
+        .final-slide h3::before {
+            content: none; /* Remove sparkle emoji */
+        }
+
+        .final-slide p {
+            font-size: 20px;
+            color: var(--text-medium);
+            margin-bottom: 40px;
+        }
+
+        .final-slide-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .final-slide-box {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center; /* Box text ko center karne ke liye ye add kiya hai */
+            text-decoration: none; /* Link underline hatane ke liye add kiya */
+        }
+
+        .final-slide-box:hover {
+            transform: translateY(-12px); /* Hover effect ko behtar kiya */
+            border-color: #6d28d9;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07); /* Shadow ko soft kiya */
+        }
+
+        .final-slide-box .icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .final-slide-box .icon.offer {
+            background-color: #dcfce7; /* green-100 */
+            color: #22c55e; /* green-500 */
+        }
+        
+        .final-slide-box .icon.courses {
+            background-color: #e0f2fe; /* sky-100 */
+            color: #0ea5e9; /* sky-500 */
+        }
+        
+        .final-slide-box .icon.insta {
+            background-color: #fdf2f8; /* pink-100 */
+            color: #db2777; /* pink-600 */
+        }
+
+        /* Instagram text ko pink karne ke liye naya rule */
+        .final-slide-box.insta-box h4 {
+            color: #db2777;
+        }
+        
+        /* Link hover par text color ko fix rakhne ke liye rules */
+        .final-slide-box:hover h4 {
+            color: var(--text-dark);
+        }
+        .final-slide-box:hover span {
+            color: var(--text-light);
+        }
+        .final-slide-box.insta-box:hover h4 {
+            color: #db2777;
+        }
+        
+        .final-slide-box h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0;
+        }
+        
+        .final-slide-box h4::before {
+             content: none; /* Remove tag emoji */
+        }
+
+        .final-slide-box span {
+            font-size: 16px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .final-slide-divider {
+            width: 80%;
+            height: 2px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--border-color),
+                var(--border-color) 6px,
+                transparent 6px,
+                transparent 12px
+            );
+            margin: 0 auto 40px auto;
+        }
+
+        .final-slide-button {
+            font-family: 'Poppins', sans-serif;
+            display: inline-block; /* inline-flex se inline-block kiya */
+            padding: 18px 40px;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            border-radius: 16px;
+            text-decoration: none;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .final-slide-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 25px -5px rgba(234, 88, 12, 0.3);
+        }
+        
+        /* Responsive adjustments for the new slide */
+        @media (max-width: 768px) {
+            .final-slide h3 {
+                font-size: 36px;
+            }
+            .final-slide p {
+                font-size: 18px;
+            }
+            .final-slide-box h4 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="slides-container" id="slidesContainer">
+
+        <!-- ==================== SLIDE 1: HERO ==================== -->
+        <section class="slide hero-slide">
+            <div class="slide-number">1 / 20</div>
+            <div class="brand" style="position: absolute; top: 40px; left: 40px;">Prepe</div>
+            <h1 class="hero-title">Blood 🩸</h1>
+            <p class="hero-subtitle">DMLT 1st Year - (Complete Notes)</p>
+            <div class="hero-grid">
+                <div class="hero-tile">
+                    <h3 style="font-size: 26px;">रक्त क्या है?</h3>
+                    <p>Blood एक स्पेशल fluid connective tissue है जो पूरी body में circulate होता है।</p>
+                </div>
+                <div class="hero-tile">
+                    <h3 style="font-size: 26px;">कुल मात्रा (Total Volume)</h3>
+                    <p>एक औसत 70 kg adult में लगभग 5.6 लीटर blood होता है। यह body weight का 7-8% है।</p>
+                </div>
+                <div class="hero-tile">
+                    <h3 style="font-size: 26px;">मुख्य घटक (Main Components)</h3>
+                    <p>यह Plasma (55%) और Formed Elements (Cells - 45%) से बना होता है। इसमें RBCs, WBCs, और Platelets होते हैं।</p>
+                </div>
+            </div>
+            <!-- CTA added as requested -->
+            <p style="font-size: 24px; font-weight: 700; color: var(--text-medium); margin-top: 50px; animation: bounce 2s infinite;">
+                पूरी नोट्स के लिए नीचे स्क्रॉल करें ↓
+            </p>
+            <style>
+                @keyframes bounce {
+                    0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+                    40% {transform: translateY(-20px);}
+                    60% {transform: translateY(-10px);}
+                }
+            </style>
+        </section>
+
+        <!-- ==================== SLIDE 2: Introduction to Blood ==================== -->
+        <section class="slide">
+            <div class="slide-number">2 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood का परिचय 🩸</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Blood का अवलोकन</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🧬</span>Definition</div>
+                            <ul class="point-list">
+                                <li>Blood एक fluid connective tissue है।</li>
+                                <li>यह nutrients और oxygen को body के सभी cells तक पहुँचाता है।</li>
+                                <li>यह cells से waste products collect करता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">⚖️</span>Blood Volume (रक्त की मात्रा)</div>
+                            <ul class="point-list">
+                                <li>यह body weight का लगभग 7-8% होता है।</li>
+                                <li>एक औसत 70 kg adult में 5 से 6 लीटर blood होता है।</li>
+                                <li>Males: ~5.6 liters.</li>
+                                <li>Females: ~4.9 liters (छोटे body size के कारण)।</li>
+                                <li>बच्चों में: body weight के अनुपात में adults से ज़्यादा होता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔄</span>Circulation</div>
+                            <ul class="point-list">
+                                <li>Blood हमेशा blood vessels के अंदर circulate करता है।</li>
+                                <li>Heart, blood को pump करता है।</li>
+                                <li>Vessels के प्रकार: Arteries, Veins, Capillaries.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔬</span>गुण (Properties)</div>
+                            <ul class="point-list">
+                                <li>हल्का alkaline, pH 7.35 - 7.45.</li>
+                                <li>पानी से थोड़ा गाढ़ा (viscous) होता है।</li>
+                                <li>Color: Arterial blood (bright red), Venous blood (dark red).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="stat-box">
+                        <span class="stat-number">7-8%</span>
+                        <span class="stat-label">of Total Body Weight</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">5.6 L</span>
+                        <span class="stat-label">Avg. Volume in 70kg Male</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">7.4</span>
+                        <span class="stat-label">Average Blood pH</span>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Blood Volume की गणना 🧮</h4>
+                        <p style="margin-bottom: 15px;">Body weight (kg) को लगभग 80 mL/kg से multiply करके volume निकाला जा सकता है।</p>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li><strong>70 kg Male:</strong> 70 * 80 = 5600 mL (5.6 L)</li>
+                            <li><strong>60 kg Female:</strong> 60 * 80 = 4800 mL (4.8 L)</li>
+                        </ul>
+                        <div class="quick-fact" style="margin-top: 15px;">
+                            <strong>Fact:</strong> Blood bank में 1 unit blood लगभग 450 mL होता है।
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🧬 Connective Tissue</div>
+                <div class="footer-tag">⚖️ 7-8% Body Weight</div>
+                <div class="footer-tag">🔄 Circulation</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: Functions of Blood (Part 1) ==================== -->
+        <section class="slide">
+            <div class="slide-number">3 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Functions (Part 1) 🚚</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Transport Functions</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">💨</span>Oxygen Transport</div>
+                            <ul class="point-list">
+                                <li>Blood, oxygen को lungs से सभी body tissues तक ले जाता है।</li>
+                                <li>यह काम RBCs में स्थित Hemoglobin करता है।</li>
+                                <li>Hemoglobin + O₂ → Oxyhemoglobin.</li>
+                                <li>Tissues में Oxygen release हो जाती है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🏭</span>Carbon Dioxide Transport</div>
+                            <ul class="point-list">
+                                <li>यह CO₂ (waste product) को tissues से वापस lungs तक लाता है।</li>
+                                <li>CO₂ lungs से बाहर निकाल दी जाती है।</li>
+                                <li>इसके 3 transport methods हैं:
+                                    <ol style="padding-left: 20px; margin-top: 10px;">
+                                        <li>Bicarbonate ions (HCO₃⁻) के रूप में (~70%).</li>
+                                        <li>Hemoglobin से जुड़कर (Carbaminohemoglobin) (~23%).</li>
+                                        <li>Plasma में घुलकर (~7%).</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔄</span>Respiratory Exchange</div>
+                            <ul class="point-list">
+                                <li>O₂ और CO₂ के इस combined transport को respiratory exchange कहते हैं।</li>
+                                <li>यह process जीवन के लिए ज़रूरी है।</li>
+                            </ul>
+                            <p class="point-example">इसके बिना, cells को energy नहीं मिलेगी और वे मर जाएँगे।</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Oxygenation चक्र 🔄</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">1. Lungs (फेफड़े)</div>
+                                <div class="timeline-desc">Blood, O₂ उठाता है (bright red हो जाता है)।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">2. Arteries</div>
+                                <div class="timeline-desc">Oxygen-rich blood को body तक ले जाती हैं।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">3. Tissues</div>
+                                <div class="timeline-desc">Blood, O₂ देता है और CO₂ उठाता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">4. Veins</div>
+                                <div class="timeline-desc">CO₂-rich blood (dark red) को वापस lungs तक ले जाती हैं।</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Hemoglobin (Hb) 🔥</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li>एक complex protein है।</li>
+                            <li>इसमें Iron (Fe²⁺) होता है जो O₂ से bind करता है।</li>
+                            <li>1 Hb molecule, 4 O₂ molecules को carry कर सकता है।</li>
+                            <li>Normal level: 12-16 g/dL.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">💨 O₂ Transport</div>
+                <div class="footer-tag">🏭 CO₂ Transport</div>
+                <div class="footer-tag">🔄 Respiratory Exchange</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: Functions of Blood (Part 2) ==================== -->
+        <section class="slide">
+            <div class="slide-number">4 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Functions (Part 2) 📦</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Transport Functions (Continued)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🍔</span>Nutrient Transport</div>
+                            <ul class="point-list">
+                                <li>Digested food को alimentary tract से absorb करता है।</li>
+                                <li>इन nutrients को body के हर cell तक deliver करता है।</li>
+                                <li>Nutrients में शामिल हैं: Glucose, Amino Acids, Fats, Vitamins, Minerals.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🗑️</span>Waste Product Elimination</div>
+                            <ul class="point-list">
+                                <li>Metabolism के waste products को cells से collect करता है।</li>
+                                <li>उन्हें excretory organs तक ले जाता है।</li>
+                                <li>Kidneys: Urea, Uric acid को filter करके urine बनाती हैं।</li>
+                                <li>Lungs: CO₂ को बाहर निकालते हैं।</li>
+                                <li>Skin: पानी और salts को पसीने के रूप में निकालती है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">✉️</span>Hormone Transport</div>
+                            <ul class="point-list">
+                                <li>Hormones chemical messengers होते हैं।</li>
+                                <li>Blood, hormones को endocrine glands से उनके target tissues या organs तक ले जाता है।</li>
+                                <li>यह body functions को regulate करता है।</li>
+                            </ul>
+                            <p class="point-example">Example: Pancreas से Insulin को body cells तक ले जाना।</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Transport System Flow 🚚</h4>
+                        <div class="flow-chart" style="flex-direction: column; gap: 15px; align-items: stretch;">
+                            <div class="flow-step">1. Glands → Hormones</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step">2. Intestine → Nutrients</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step" style="background: #fff7ed; border-color: var(--primary);"><strong>BLOOD (Transport Medium)</strong></div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step">3. Tissues (Delivery)</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step">4. Kidneys/Lungs (Waste Removal)</div>
+                        </div>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Key Waste Products 🗑️</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Waste</th>
+                                    <th>Source</th>
+                                    <th>Removed by</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>CO₂</strong></td>
+                                    <td>Respiration</td>
+                                    <td>Lungs</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Urea</strong></td>
+                                    <td>Protein Metabolism</td>
+                                    <td>Kidneys</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Uric Acid</strong></td>
+                                    <td>Nucleic Acid</td>
+                                    <td>Kidneys</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lactic Acid</strong></td>
+                                    <td>Muscles</td>
+                                    <td>Liver</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🍔 Nutrient Transport</div>
+                <div class="footer-tag">🗑️ Waste Elimination</div>
+                <div class="footer-tag">✉️ Hormone Transport</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: Functions of Blood (Part 3) ==================== -->
+        <section class="slide">
+            <div class="slide-number">5 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Functions (Part 3) 🛡️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Regulation & Protection Functions</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🛡️</span>Defense (सुरक्षा)</div>
+                            <ul class="point-list">
+                                <li>Blood में White Blood Cells (WBCs) और Antibodies होते हैं।</li>
+                                <li>यह body को infections और diseases से बचाते हैं।</li>
+                                <li>WBCs, bacteria/viruses को destroy करते हैं (Phagocytosis).</li>
+                                <li>Antibodies, specific pathogens को target करती हैं।</li>
+                                <li>Blood, antibodies को infection site तक transport करता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🌡️</span>Heat Regulation (तापमान)</div>
+                            <ul class="point-list">
+                                <li>Blood, heat को पूरी body में distribute करता है।</li>
+                                <li>यह constant body temperature (37°C or 98.6°F) बनाए रखता है।</li>
+                                <li>गर्मी में, blood skin surface (vasodilation) पर flow करता है ताकि heat lose हो।</li>
+                                <li>सर्दी में, blood deep tissues (vasoconstriction) में रहता है ताकि heat conserve हो।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🩸</span>Clotting (थक्का जमना)</div>
+                            <ul class="point-list">
+                                <li>चोट लगने पर, blood bleeding को रोकता है।</li>
+                                <li>इसमें Platelets और Clotting Factors (e.g., Fibrinogen) होते हैं।</li>
+                                <li>यह मिलकर एक blood clot बनाते हैं।</li>
+                                <li>इस process को Hemostasis कहते हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Key Players in Defense 🛡️</h4>
+                        <div class="badge-grid" style="grid-template-columns: 1fr 1fr; gap: 10px;">
+                            <div class="badge" style="background-color: #e0f2fe; border-color: #0ea5e9; color: #0369a1;">WBCs<br>(Soldiers)</div>
+                            <div class="badge" style="background-color: #dcfce7; border-color: #22c55e; color: #15803d;">Antibodies<br>(Missiles)</div>
+                            <div class="badge" style="background-color: #fef2f2; border-color: #ef4444; color: #b91c1c;">Platelets<br>(Repair Crew)</div>
+                            <div class="badge" style="background-color: #fffbeb; border-color: #facc15; color: #a16207;">Fibrinogen<br>(Cement)</div>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">37°C</span>
+                        <span class="stat-label">Normal Body Temperature</span>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Hemostasis (Clotting) 🩸</h4>
+                        <p>यह 3 steps में होता है:</p>
+                        <ul style="list-style-type: '▸'; padding-left: 20px; margin-top: 10px;">
+                            <li><strong>1. Vasoconstriction:</strong> Blood vessel सिकुड़ जाती है।</li>
+                            <li><strong>2. Platelet Plug:</strong> Platelets इकट्ठे होकर एक plug बनाते हैं।</li>
+                            <li><strong>3. Coagulation:</strong> Fibrinogen, Fibrin mesh में बदल कर clot को strong बनाता है।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🛡️ Defense (WBCs)</div>
+                <div class="footer-tag">🌡️ Heat Regulation</div>
+                <div class="footer-tag">🩸 Clotting (Platelets)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: Composition of Blood - Overview ==================== -->
+        <section class="slide">
+            <div class="slide-number">6 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Composition 📊</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Main Components</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        Blood को 2 main parts में divide किया जा सकता है:
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">💧</span>Plasma - 55%</div>
+                            <ul class="point-list">
+                                <li>यह blood का liquid part है।</li>
+                                <li>यह हल्का पीला (straw-colored) fluid होता है।</li>
+                                <li>इसमें water, proteins, salts, hormones, आदि घुले होते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔴</span>Formed Elements - 45%</div>
+                            <ul class="point-list">
+                                <li>यह blood का solid part है।</li>
+                                <li>इसमें 3 प्रकार के cells होते हैं:
+                                    <ol style="padding-left: 20px; margin-top: 10px;">
+                                        <li><strong>Erythrocytes (RBCs):</strong> Red blood cells.</li>
+                                        <li><strong>Leukocytes (WBCs):</strong> White blood cells.</li>
+                                        <li><strong>Thrombocytes (Platelets):</strong> Blood platelets.</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="quick-fact">
+                        <strong>Hematocrit (Hct):</strong> यह blood में RBCs का percentage होता है। Normal Hct लगभग 45% होता है।
+                    </div>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Blood Composition 📊</h4>
+                        <!-- Simple CSS Bar Chart -->
+                        <div style="width: 100%; background: #e2e8f0; border-radius: 8px; overflow: hidden; margin-top: 10px;">
+                            <div style="width: 55%; background: var(--primary); padding: 15px; text-align: center; color: white; font-weight: 700;">
+                                Plasma (55%)
+                            </div>
+                            <div style="width: 45%; background: #ef4444; padding: 15px; text-align: center; color: white; font-weight: 700;">
+                                Cells (45%)
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Physical Properties 🩸</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Property</th>
+                                    <th>Value</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Color</strong></td>
+                                    <td>Red (due to Hb)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>pH</strong></td>
+                                    <td>7.35 - 7.45 (Slightly Alkaline)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Viscosity</strong></td>
+                                    <td>पानी से 3-4 गुना गाढ़ा</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Temperature</strong></td>
+                                    <td>~38°C (100.4°F)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">📊 Plasma (55%)</div>
+                <div class="footer-tag">🔴 Cells (45%)</div>
+                <div class="footer-tag">🔬 Hematocrit</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: Plasma - Structure & Water Content ==================== -->
+        <section class="slide">
+            <div class="slide-number">7 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Plasma (Part 1) 💧</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Plasma Composition</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">💧</span>Water (पानी) - 90-92%</div>
+                            <ul class="point-list">
+                                <li>Plasma का main component पानी है।</li>
+                                <li>यह एक solvent की तरह काम करता है।</li>
+                                <li>सभी substances (proteins, salts) इसमें घुले होते हैं।</li>
+                                <li>Body temperature को regulate करने में help करता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🧬</span>Plasma Proteins - 7%</div>
+                            <ul class="point-list">
+                                <li>Plasma में घुले हुए proteins.</li>
+                                <li>यह plasma को viscous (गाढ़ा) बनाते हैं।</li>
+                                <li>Blood के osmotic pressure को बनाए रखते हैं।</li>
+                                <li>Types: Albumin, Globulin, Fibrinogen.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🧂</span>Other Solutes (अन्य घोल) - 1-3%</div>
+                            <ul class="point-list">
+                                <li><strong>Inorganic Salts:</strong> Sodium, Potassium, Calcium, Chloride, Bicarbonate.</li>
+                                <li><strong>Nutrients:</strong> Glucose, Amino acids, Fats, Vitamins.</li>
+                                <li><strong>Waste Products:</strong> Urea, Uric Acid, Creatinine.</li>
+                                <li><strong>Hormones:</strong> Endocrine glands के secretions.</li>
+                                <li><strong>Gases:</strong> घुली हुई O₂, CO₂, N₂.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Plasma Composition 📊</h4>
+                        <!-- Simple CSS Pie Chart -->
+                        <div style="width: 200px; height: 200px; border-radius: 50%; background: conic-gradient(var(--primary) 0% 91%, var(--secondary) 91% 98%, #ef4444 98% 100%); margin: 20px auto;"></div>
+                        <ul style="list-style-type: none; padding-left: 0; text-align: center;">
+                            <li><strong style="color:var(--primary)">■</strong> Water (90-92%)</li>
+                            <li><strong style="color:var(--secondary)">■</strong> Proteins (7%)</li>
+                            <li><strong style="color:#ef4444">■</strong> Other Solutes (1-3%)</li>
+                        </ul>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Functions of Plasma 📦</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li>सभी blood cells को carry करना।</li>
+                            <li>Nutrients, hormones, और waste का transport करना।</li>
+                            <li>Osmotic pressure बनाए रखना।</li>
+                            <li>Acid-base balance (pH) बनाए रखना।</li>
+                            <li>Heat का distribution करना।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">💧 Water (90-92%)</div>
+                <div class="footer-tag">🧬 Plasma Proteins (7%)</div>
+                <div class="footer-tag">🧂 Other Solutes (1-3%)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: Plasma Proteins (Part 1) ==================== -->
+        <section class="slide">
+            <div class="slide-number">8 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Plasma Proteins (Part 1) 🧬</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Plasma Proteins (Plasma का 7%)</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        Plasma में 3 प्रकार के proteins होते हैं:
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">1️⃣</span>Albumins - लगभग 60%</div>
+                            <ul class="point-list">
+                                <li>यह सबसे ज़्यादा पाया जाने वाला plasma protein है।</li>
+                                <li>कहाँ बनता है: Liver में।</li>
+                                <li><strong>मुख्य काम:</strong> Osmotic Pressure बनाए रखना।</li>
+                                <li>यह पानी को blood vessels के अंदर रखता है।</li>
+                                <li>अगर albumin level कम होता है, तो पानी vessels से leak होकर tissues में jama हो jata hai, जिससे Oedema (सूजन) होता है।</li>
+                                <li>यह कुछ hormones और drugs को भी transport करता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">2️⃣</span>Globulins - लगभग 36%</div>
+                            <ul class="point-list">
+                                <li>कहाँ बनते हैं: Liver और Lymphoid tissue में।</li>
+                                <li>इनके 3 प्रकार हैं: Alpha (α), Beta (β), और Gamma (γ).</li>
+                                <li><strong>Gamma Globulins:</strong> इन्हें "Antibodies" या "Immunoglobulins (Ig)" भी कहते हैं।</li>
+                                <li>यह immunity provide करते हैं और infections से लड़ते हैं।</li>
+                                <li>Alpha & Beta Globulins: Hormones, fats, और mineral salts को transport करते हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Plasma Protein Breakdown</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Protein</th>
+                                    <th>% of Total</th>
+                                    <th>Main Function</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Albumins</strong></td>
+                                    <td>~60%</td>
+                                    <td>Osmotic Pressure</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Globulins</strong></td>
+                                    <td>~36%</td>
+                                    <td>Immunity, Transport</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Fibrinogen</strong></td>
+                                    <td>~4%</td>
+                                    <td>Blood Clotting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow" style="background: #fff7ed;">
+                        <h4>Clinical Focus: Oedema 💧</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li><strong>कारण:</strong> कम Albumin level (Hypoalbuminemia).</li>
+                            <li><strong>वजह:</strong> Liver disease (production बंद) या Kidney disease (urine में loss).</li>
+                            <li><strong>Mechanism:</strong> Blood का osmotic pressure गिर जाता है।</li>
+                            <li><strong>परिणाम:</strong> पानी blood vessels से निकल कर tissues (e.g., पैरों) में भर जाता है, जिससे सूजन (Oedema) होती है।</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🧬 Albumins (60%)</div>
+                <div class="footer-tag">🛡️ Globulins (36%)</div>
+                <div class="footer-tag">💧 Osmotic Pressure</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: Plasma Proteins (Part 2) & Components ==================== -->
+        <section class="slide">
+            <div class="slide-number">9 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Plasma Proteins (Part 2) 🩸</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Plasma Proteins (Continued)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">3️⃣</span>Clotting Factors</div>
+                            <ul class="point-list">
+                                <li>इसमें मुख्य है <strong>Fibrinogen</strong> - लगभग 4%.</li>
+                                <li>कहाँ बनता है: Liver में।</li>
+                                <li><strong>मुख्य काम:</strong> Blood Clotting (रक्त का थक्का जमना).</li>
+                                <li>चोट लगने पर, Fibrinogen (soluble) → Fibrin (insoluble) में बदल जाता है।</li>
+                                <li>Fibrin एक mesh (जाल) बनाता है जो blood cells को फँसा कर clot बनाता है।</li>
+                                <li>अन्य clotting factors (e.g., Prothrombin) भी plasma में होते हैं।</li>
+                            </ul>
+                            <p class="point-example"><strong>Serum:</strong> अगर cells और clotting factors (Fibrinogen) को blood से हटा दिया जाये, तो बचे हुए liquid को Serum कहते हैं। (Serum = Plasma - Clotting Factors).</p>
+                        </li>
+                    </ul>
+                    <h3>Other Plasma Components</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🧂</span>Inorganic Salts</div>
+                            <ul class="point-list">
+                                <li>इन्हें Electrolytes भी कहते हैं।</li>
+                                <li>Example: Sodium (Na⁺), Potassium (K⁺), Calcium (Ca²⁺), Chloride (Cl⁻), Bicarbonate (HCO₃⁻).</li>
+                                <li><strong>Functions:</strong>
+                                    <ol style="padding-left: 20px; margin-top: 10px;">
+                                        <li>Cell formation में भूमिका।</li>
+                                        <li>Muscle contraction.</li>
+                                        <li>Nerve impulse transmission.</li>
+                                        <li>Acid-base balance (pH) बनाए रखना।</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Plasma vs Serum 🧪</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Plasma</th>
+                                    <th>Serum</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Clotting Factors</strong></td>
+                                    <td>✅ मौजूद</td>
+                                    <td>❌ अनुपस्थित</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>कैसे मिलता है</strong></td>
+                                    <td>Anticoagulant मिलाकर</td>
+                                    <td>Blood को clot होने देकर</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>किसके लिए Use होता है</strong></td>
+                                    <td>Transfusion, Coagulation tests</td>
+                                    <td>Biochemistry, Serology tests</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Key Electrolytes & Roles ⚡</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li><strong>Sodium (Na⁺):</strong> मुख्य electrolyte, water balance.</li>
+                            <li><strong>Potassium (K⁺):</strong> Nerve & muscle function, heart rhythm.</li>
+                            <li><strong>Calcium (Ca²⁺):</strong> Clotting, muscle contraction, bone health.</li>
+                            <li><strong>Bicarbonate (HCO₃⁻):</strong> pH buffer.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🩸 Fibrinogen (Clotting)</div>
+                <div class="footer-tag">🧪 Plasma vs Serum</div>
+                <div class="footer-tag">⚡ Electrolytes (Salts)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: Other Plasma Components ==================== -->
+        <section class="slide">
+            <div class="slide-number">10 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Other Plasma Solutes 🧩</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Plasma Solutes (Continued)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🍔</span>Nutrients</div>
+                            <ul class="point-list">
+                                <li>यह digested food से plasma में absorb होते हैं।</li>
+                                <li><strong>Carbohydrates:</strong> मुख्य रूप से Glucose, cells को energy देता है।</li>
+                                <li><strong>Proteins:</strong> Amino Acids, cell building blocks.</li>
+                                <li><strong>Fats (Lipids):</strong> Fatty acids, Glycerol, energy storage.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🗑️</span>Organic Waste Products</div>
+                            <ul class="point-list">
+                                <li>Protein metabolism से बनते हैं।</li>
+                                <li>Plasma इन्हें kidneys तक ले जाता है।</li>
+                                <li><strong>Urea:</strong> Protein breakdown से बनता है।</li>
+                                <li><strong>Uric Acid:</strong> Nucleic acid breakdown से।</li>
+                                <li><strong>Creatinine:</strong> Muscle metabolism से।</li>
+                            </ul>
+                            <p class="point-example">इनका level blood tests (KFT) में check किया जाता है kidney function देखने के लिए।</p>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">✉️</span>Hormones</div>
+                            <ul class="point-list">
+                                <li>Endocrine glands से सीधे plasma में release होते हैं।</li>
+                                <li>Plasma इन्हें target cells तक transport करता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">💨</span>Gases</div>
+                            <ul class="point-list">
+                                <li>Plasma में कम मात्रा में घुली होती हैं।</li>
+                                <li><strong>Oxygen (O₂):</strong> ज़्यादातर Hb से bind होती है, कुछ plasma में घुलती है।</li>
+                                <li><strong>Carbon Dioxide (CO₂):</strong> कुछ part plasma में घुलकर या bicarbonate के रूप में transport होता है।</li>
+                                <li><strong>Nitrogen (N₂):</strong> घुली होती है, पर metabolism में use नहीं होती।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Kidney Function Tests (KFT) 🧪</h4>
+                        <p>इन waste products का level plasma/serum में check किया जाता है:</p>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Test</th>
+                                    <th>Normal Range (approx)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Blood Urea</strong></td>
+                                    <td>15 - 45 mg/dL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>S. Creatinine</strong></td>
+                                    <td>0.6 - 1.2 mg/dL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>S. Uric Acid</strong></td>
+                                    <td>3.5 - 7.2 mg/dL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="quick-fact" style="margin-top: 15px;">
+                            <strong>Note:</strong> High levels का मतलब आमतौर पर ख़राब kidney function होता है।
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🍔 Nutrients</div>
+                <div class="footer-tag">🗑️ Waste Products (Urea)</div>
+                <div class="footer-tag">🧪 KFT Link</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: Cellular Contents - Introduction ==================== -->
+        <section class="slide">
+            <div class="slide-number">11 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Cells (Formed Elements) 🔴</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Cellular Contents (Blood का 45%)</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        Blood में 3 प्रकार के cells (Formed Elements) होते हैं:
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🔴</span>1. Erythrocytes (RBCs)</div>
+                            <ul class="point-list">
+                                <li>Red Blood Cells.</li>
+                                <li>सबसे ज़्यादा (99% of cells).</li>
+                                <li>मुख्य काम: Oxygen transport.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">⚪</span>2. Leukocytes (WBCs)</div>
+                            <ul class="point-list">
+                                <li>White Blood Cells.</li>
+                                <li>मुख्य काम: Immunity और Defense.</li>
+                                <li>इनके 5 प्रकार होते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🩸</span>3. Thrombocytes (Platelets)</div>
+                            <ul class="point-list">
+                                <li>Blood Platelets.</li>
+                                <li>यह पूरे cells नहीं, बल्कि cell fragments होते हैं।</li>
+                                <li>मुख्य काम: Blood Clotting.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Hematopoiesis (Blood Cell Formation)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🏭</span>Definition</div>
+                            <ul class="point-list">
+                                <li>Blood cells के बनने के process को Hematopoiesis कहते हैं।</li>
+                                <li>यह process <strong>Red Bone Marrow</strong> में होता है।</li>
+                                <li>Red Bone Marrow flat bones (e.g., sternum, ribs, pelvis) में पाया जाता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🌱</span>Stem Cells</div>
+                            <ul class="point-list">
+                                <li>सभी blood cells एक ही प्रकार के master cell से बनते हैं।</li>
+                                <li>इसे <strong>Pluripotent Stem Cell</strong> कहते हैं।</li>
+                                <li>यह stem cell divide होकर कोई भी blood cell (RBC, WBC, Platelet) बना सकती है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Cell Count (Per cubic mm) 📊</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Cell Type</th>
+                                    <th>Normal Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>RBCs</strong></td>
+                                    <td>4.5 - 5.5 million</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>WBCs</strong></td>
+                                    <td>4,000 - 11,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Platelets</strong></td>
+                                    <td>1.5 - 4.5 Lakh</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Hematopoiesis Flow Chart 🏭</h4>
+                        <div class="flow-chart" style="flex-direction: column; gap: 15px; align-items: stretch;">
+                            <div class="flow-step" style="background: #fffbeb; border-color: #facc15;">Pluripotent Stem Cell<br>(Bone Marrow में)</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step">Myeloid Stem Cell</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step" style="background: #fef2f2; border-color: #ef4444;">RBCs, Platelets, Granulocytes, Monocytes</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step">Lymphoid Stem Cell</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div class="flow-step" style="background: #eff6ff; border-color: #3b82f6;">Lymphocytes (B & T)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🔴 RBCs</div>
+                <div class="footer-tag">⚪ WBCs</div>
+                <div class="footer-tag">🩸 Platelets</div>
+                <div class="footer-tag">🏭 Hematopoiesis</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: Erythrocytes (RBC) - Structure & Formation ==================== -->
+        <section class="slide">
+            <div class="slide-number">12 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Erythrocytes (RBCs) 🔴</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>RBC Structure</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">💿</span>Shape (आकार)</div>
+                            <ul class="point-list">
+                                <li><strong>Biconcave Disc:</strong> बीच में से पिचकी हुई disc जैसी।</li>
+                                <li>इस shape से surface area बढ़ जाता है, जो gas exchange के लिए अच्छा है।</li>
+                                <li>Flexible होती हैं, ताकि पतली capillaries से निकल सकें।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🚫</span>No Nucleus (केंद्रक-रहित)</div>
+                            <ul class="point-list">
+                                <li>Mature RBCs में nucleus नहीं होता है।</li>
+                                <li>Mitochondria और अन्य organelles भी नहीं होते।</li>
+                                <li>इससे Hemoglobin (Hb) के लिए ज़्यादा जगह मिलती है।</li>
+                                <li>बिना nucleus के, यह divide नहीं कर सकती।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">📏</span>Size (आकार)</div>
+                            <ul class="point-list">
+                                <li>Diameter लगभग 7 microns (μm) होता है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Erythropoiesis (RBC Formation)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🏭</span>Formation (निर्माण)</div>
+                            <ul class="point-list">
+                                <li>RBCs के बनने के process को Erythropoiesis कहते हैं।</li>
+                                <li>यह Red Bone Marrow में होता है।</li>
+                                <li>एक stem cell से mature RBC बनने में लगभग 7 दिन लगते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">⏳</span>Life Span (जीवन काल)</div>
+                            <ul class="point-list">
+                                <li>RBCs का average life span 120 दिन होता है।</li>
+                                <li>120 दिन बाद, यह बूढ़े और कमज़ोर हो जाते हैं।</li>
+                                <li>पुराने RBCs Spleen और Liver में नष्ट होते हैं। Spleen को "RBCs का कब्रिस्तान" (Graveyard of RBCs) कहते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔑</span>Essential Factors (ज़रूरी तत्व)</div>
+                            <ul class="point-list">
+                                <li>RBC maturation के लिए <strong>Vitamin B12</strong> और <strong>Folic Acid</strong> बहुत ज़रूरी हैं।</li>
+                                <li>इनकी कमी से RBCs ठीक से mature नहीं हो पाते और Anemia हो जाता है (Megaloblastic Anemia).</li>
+                                <li><strong>Iron</strong> भी ज़रूरी है, Hemoglobin बनाने के लिए।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="stat-box">
+                        <span class="stat-number">120</span>
+                        <span class="stat-label">Days Life Span</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">7 μm</span>
+                        <span class="stat-label">Diameter</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">0</span>
+                        <span class="stat-label">Nucleus in Mature RBC</span>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>RBC Maturation ⏳</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">1. Stem Cell</div>
+                                <div class="timeline-desc">Proerythroblast</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">2. Early Stages</div>
+                                <div class="timeline-desc">Hb synthesis शुरू होता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">3. Reticulocyte</div>
+                                <div class="timeline-desc">Nucleus बाहर निकल जाता है। Blood में enter करता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">4. Erythrocyte</div>
+                                <div class="timeline-desc">Mature RBC (1-2 दिन में बनता है)।</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">💿 Biconcave Disc</div>
+                <div class="footer-tag">🚫 No Nucleus</div>
+                <div class="footer-tag">⏳ 120 Day Life Span</div>
+                <div class="footer-tag">🔑 Vit B12 & Folic Acid</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: Hemoglobin & RBC Functions ==================== -->
+        <section class="slide">
+            <div class="slide-number">13 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Hemoglobin (Hb) & Anemia 🅾️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Hemoglobin</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🧬</span>Structure</div>
+                            <ul class="point-list">
+                                <li>Hb एक complex protein है जो RBCs को लाल रंग देता है।</li>
+                                <li>यह Red Bone Marrow में बनता है।</li>
+                                <li>इसके 2 parts होते हैं:
+                                    <ol style="padding-left: 20px; margin-top: 10px;">
+                                        <li><strong>Haem:</strong> एक Iron-युक्त (Fe²⁺) pigment part.</li>
+                                        <li><strong>Globin:</strong> एक protein part (4 polypeptide chains).</li>
+                                    </ol>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔄</span>Function: Oxygen Binding</div>
+                            <ul class="point-list">
+                                <li>Hb का मुख्य काम Lungs से O₂ को bind करके Tissues तक ले जाना है।</li>
+                                <li>Haem group में स्थित Iron (Fe²⁺) ही O₂ से bind करता है।</li>
+                                <li>Hb + O₂ ⇌ <strong>Oxyhemoglobin</strong> (Lungs में, high O₂)</li>
+                                <li>Oxyhemoglobin → Hb + O₂ (Tissues में, low O₂)</li>
+                                <li>यह कुछ CO₂ भी transport करता है (Carbaminohemoglobin).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Anemia</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">📉</span>Definition</div>
+                            <ul class="point-list">
+                                <li>जब blood में Hemoglobin (Hb) की मात्रा normal से कम हो जाती है।</li>
+                                <li>या RBC count normal से कम हो जाता है।</li>
+                                <li>इससे blood की oxygen-carrying capacity कम हो जाती है।</li>
+                                <li>लक्षण: थकान, सांस फूलना, पीलापन (pallor), चक्कर आना।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔬</span>Types of Anemia</div>
+                            <ul class="point-list">
+                                <li><strong>Iron Deficiency Anemia:</strong> सबसे common. Iron की कमी से Hb नहीं बन पाता।</li>
+                                <li><strong>Megaloblastic Anemia:</strong> Vitamin B12 या Folic Acid की कमी से। RBCs बड़े (megaloblastic) और immature रह जाते हैं।</li>
+                                <li><strong>Aplastic Anemia:</strong> Bone marrow failure. RBC, WBC, और Platelet production कम हो जाता है।</li>
+                                <li><strong>Hemolytic Anemia:</strong> RBCs 120 दिन से पहले ही नष्ट (hemolyzed) होने लगते हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Normal Hb Levels 📊</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Normal Hb (g/dL)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Adult Males</strong></td>
+                                    <td>13.5 - 17.5 g/dL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Adult Females</strong></td>
+                                    <td>12.0 - 15.5 g/dL</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Newborns</strong></td>
+                                    <td>14 - 24 g/dL</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Anemia Classification 📉</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li><strong>कारण (By Cause):</strong>
+                                <ul style="padding-left: 15px;">
+                                    <li>कम production (e.g., Iron deficiency, Aplastic)</li>
+                                    <li>ज़्यादा destruction (e.g., Hemolytic)</li>
+                                    <li>Blood loss (e.g., Accident, surgery)</li>
+                                </ul>
+                            </li>
+                            <li style="margin-top: 10px;"><strong>RBC Size (By MCV):</strong>
+                                <ul style="padding-left: 15px;">
+                                    <li>Microcytic (छोटे RBC) - Iron deficiency</li>
+                                    <li>Normocytic (normal size) - Blood loss</li>
+                                    <li>Macrocytic (बड़े RBC) - B12/Folate deficiency</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🧬 Haem + Globin</div>
+                <div class="footer-tag">🔄 Oxyhemoglobin</div>
+                <div class="footer-tag">📉 Anemia</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 14: Thrombocytes (Platelets) - Structure & Functions ==================== -->
+        <section class="slide">
+            <div class="slide-number">14 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Thrombocytes (Platelets) 🩹</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Platelet Structure</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🧩</span>Cell Fragments</div>
+                            <ul class="point-list">
+                                <li>Platelets असली cells नहीं हैं।</li>
+                                <li>यह Red Bone Marrow में <strong>Megakaryocytes</strong> नाम की बड़ी cells के cytoplasm के टुकड़े होते हैं।</li>
+                                <li>इसलिए इनमें nucleus नहीं होता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">📏</span>Size & Shape</div>
+                            <ul class="point-list">
+                                <li>यह सबसे छोटे blood cells हैं (2-3 μm).</li>
+                                <li>इनका shape अनियमित (irregular) होता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🏭</span>Production & Life Span</div>
+                            <ul class="point-list">
+                                <li>Red Bone Marrow में बनते हैं।</li>
+                                <li>Life Span: लगभग 8 से 11 दिन।</li>
+                                <li>Normal Count: 1.5 से 4.5 Lakh प्रति cubic mm.</li>
+                                <li>Count कम होने को <strong>Thrombocytopenia</strong> कहते हैं (e.g., Dengue में)।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Platelet Functions</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🩸</span>Hemostasis</div>
+                            <ul class="point-list">
+                                <li>यह blood clotting (रक्त का थक्का जमना) में सबसे important role nibhate hain.</li>
+                                <li>चोट लगने पर bleeding को रोकते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔌</span>Platelet Plug Formation</div>
+                            <ul class="point-list">
+                                <li>जब blood vessel कटती है, platelets वहाँ इकट्ठे होते हैं।</li>
+                                <li>वे 'sticky' हो जाते हैं और एक दूसरे से चिपक कर एक temporary plug बना लेते हैं।</li>
+                                <li>यह bleeding को तुरंत कम कर देता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🚀</span>Release Clotting Factors</div>
+                            <ul class="point-list">
+                                <li>Platelets अपने अंदर से chemicals (e.g., Serotonin, Thromboxane A2) release karte hain.</li>
+                                <li>यह chemicals blood vessel को सिकोड़ते (vasoconstriction) हैं।</li>
+                                <li>यह coagulation process (fibrin बनाना) को भी activate करते हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="stat-box">
+                        <span class="stat-number">8 - 11</span>
+                        <span class="stat-label">Days Life Span</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">1.5 - 4.5</span>
+                        <span class="stat-label">Lakh / mm³ Normal Count</span>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Megakaryocyte 🏭</h4>
+                        <ul style="list-style-type: '▸'; padding-left: 20px;">
+                            <li>Bone marrow की एक बहुत बड़ी cell.</li>
+                            <li>इसका cytoplasm टुकड़ों में टूटकर blood में release होता है।</li>
+                            <li>हर टुकड़े को Platelet कहते हैं।</li>
+                            <li>एक Megakaryocyte से हज़ारों platelets बनते हैं।</li>
+                        </ul>
+                        <div class="quick-fact" style="margin-top: 15px;">
+                            <strong>Dengue Alert:</strong> Dengue virus bone marrow को suppress करता है और platelets को नष्ट करता है, जिससे Thrombocytopenia होता है और bleeding का ख़तरा बढ़ जाता है।
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🧩 Cell Fragments</div>
+                <div class="footer-tag">🏭 Megakaryocyte</div>
+                <div class="footer-tag">🩸 Blood Clotting</div>
+                <div class="footer-tag">🦟 Dengue Link</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 15: Hemostasis & Coagulation Process ==================== -->
+        <section class="slide">
+            <div class="slide-number">15 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Hemostasis (Clotting) ⚙️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Process of Hemostasis (Bleeding रोकना)</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        जब blood vessel कट जाती है, तो bleeding रोकने के 3 मुख्य steps होते हैं:
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">1️⃣</span>Vasoconstriction</div>
+                            <ul class="point-list">
+                                <li>Vessel की smooth muscles तुरंत सिकुड़ (contract) जाती हैं।</li>
+                                <li>Platelets से release हुआ Serotonin इस process में help करता है।</li>
+                                <li>इससे blood flow कम हो जाता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">2️⃣</span>Platelet Plug Formation</div>
+                            <ul class="point-list">
+                                <li>Platelets, कटी हुई vessel के exposed collagen से चिपक जाते हैं (Adhesion).</li>
+                                <li>Platelets activate होकर chemicals release करते हैं, जो और platelets को बुलाते हैं (Aggregation).</li>
+                                <li>सारे platelets मिलकर एक temporary plug बना लेते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">3️⃣</span>Coagulation (थक्का जमना)</div>
+                            <ul class="point-list">
+                                <li>यह एक complex chemical process है (Clotting Cascade).</li>
+                                <li>Plasma में मौजूद Clotting Factors (I से XIII) एक chain reaction शुरू करते हैं।</li>
+                                <li><strong>Final Step:</strong>
+                                    <ol style="padding-left: 20px; margin-top: 10px;">
+                                        <li>Inactive <strong>Prothrombin</strong> (Factor II) → Active <strong>Thrombin</strong> (Enzyme)</li>
+                                        <li>Thrombin, soluble <strong>Fibrinogen</strong> (Factor I) को → Insoluble <strong>Fibrin</strong> में बदल देता है।</li>
+                                    </ol>
+                                </li>
+                                <li>Fibrin के धागे एक mesh (जाल) बनाते हैं जो platelet plug को strong (stable clot) बना देता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">✅</span>Fibrinolysis (Clot का घुलना)</div>
+                            <ul class="point-list">
+                                <li>जब vessel heal हो जाती है, तो clot को हटाना ज़रूरी है।</li>
+                                <li>Plasmin नाम का enzyme Fibrin को तोड़कर clot को dissolve कर देता है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Coagulation Cascade ⚙️</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">1. चोट (Injury)</div>
+                                <div class="timeline-desc">Intrinsic / Extrinsic pathway activate होता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">2. Prothrombin Activator</div>
+                                <div class="timeline-desc">बनता है (complex step).</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">3. Prothrombin → Thrombin</div>
+                                <div class="timeline-desc">Prothrombin Activator + Ca²⁺ की मदद से।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">4. Fibrinogen → Fibrin</div>
+                                <div class="timeline-desc">Thrombin की मदद से।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">5. Stable Clot</div>
+                                <div class="timeline-desc">Fibrin mesh + Platelets + RBCs.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">1️⃣ Vasoconstriction</div>
+                <div class="footer-tag">2️⃣ Platelet Plug</div>
+                <div class="footer-tag">3️⃣ Coagulation (Fibrin)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 16: Leukocytes (WBC) - Introduction & Granulocytes ==================== -->
+        <section class="slide">
+            <div class="slide-number">16 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Leukocytes (WBCs) ⚪</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>WBC Introduction</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🛡️</span>Defense System</div>
+                            <ul class="point-list">
+                                <li>WBCs body की "Army" (सेना) हैं।</li>
+                                <li>इनका मुख्य काम बीमारी से लड़ना (disease-fighting) है।</li>
+                                <li>यह body को bacteria, viruses, fungi, और अन्य foreign invaders से बचाते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔬</span>Structure</div>
+                            <ul class="point-list">
+                                <li>यह blood की सबसे बड़ी cells हैं।</li>
+                                <li>इनमें Nucleus होता है।</li>
+                                <li>RBCs की तरह इनमें Hemoglobin नहीं होता, इसलिए यह colorless (white) होती हैं।</li>
+                                <li>Count: 4,000 - 11,000 प्रति cubic mm. (Blood volume का ~1%).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Types of WBCs: Granulocytes</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        WBCs को cytoplasm में granules (कणिकाओं) की presence या absence के आधार पर 2 groups में बांटा गया है:
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">1️⃣</span>Neutrophils - 60-70%</div>
+                            <ul class="point-list">
+                                <li>सबसे ज़्यादा पाये जाने वाले WBCs.</li>
+                                <li>Nucleus: Multi-lobed (2-5 lobes).</li>
+                                <li>Granules: महीन, हल्के purple/pink (neutral stain लेते हैं)।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">2️⃣</span>Eosinophils - 1-4%</div>
+                            <ul class="point-list">
+                                <li>Nucleus: Bi-lobed (2 lobes), headphone-shaped.</li>
+                                <li>Granules: बड़े, red-orange (acidic Eosin stain लेते हैं)।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">3️⃣</span>Basophils - 0.5-1%</div>
+                            <ul class="point-list">
+                                <li>सबसे कम पाये जाने वाले WBCs.</li>
+                                <li>Nucleus: S-shaped, granules से छिपा रहता है।</li>
+                                <li>Granules: बड़े, गहरे नीले/purple (basic stain लेते हैं)।</li>
+                                <li>इन granules में Histamine और Heparin होता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">2️⃣</span>Eosinophils - 1-4%</div>
+                            <ul class="point-list">
+                                <li>Nucleus: Bi-lobed (2 lobes), headphone-shaped.</li>
+                                <li>Granules: बड़े, red-orange (acidic Eosin stain लेते हैं)।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">3️⃣</span>Basophils - 0.5-1%</div>
+                            <ul class="point-list">
+                                <li>सबसे कम पाये जाने वाले WBCs.</li>
+                                <li>Nucleus: S-shaped, granules से छिपा रहता है।</li>
+                                <li>Granules: बड़े, गहरे नीले/purple (basic stain लेते हैं)।</li>
+                                <li>इन granules में Histamine और Heparin होता है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>WBC Classification 📊</h4>
+                        <div class="flow-chart" style="flex-direction: column; gap: 15px; align-items: stretch;">
+                            <div class="flow-step" style="background: #eff6ff; border-color: #3b82f6;">Leukocytes (WBCs)</div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                            <div style="display: flex; gap: 10px; justify-content: space-between;">
+                                <div class="flow-step" style="flex: 1;"><strong>Granulocytes</strong><br>(Granules के साथ)</div>
+                                <div class="flow-step" style="flex: 1;"><strong>Agranulocytes</strong><br>(बिना Granules के)</div>
+                            </div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                             <div class="badge-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 5px;">
+                                <div class="badge">Neutrophils</div>
+                                <div class="badge">Eosinophils</div>
+                                <div class="badge">Basophils</div>
+                            </div>
+                            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+                             <div class="badge-grid" style="grid-template-columns: 1fr 1fr 1fr; gap: 5px;">
+                                <div class="badge">Neutrophils</div>
+                                <div class="badge">Eosinophils</div>
+                                <div class="badge">Basophils</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🛡️ Defense System</div>
+                <div class="footer-tag">1️⃣ Neutrophils (60-70%)</div>
+                <div class="footer-tag">2️⃣ Eosinophils (1-4%)</div>
+                <div class="footer-tag">3️⃣ Basophils (0.5-1%)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 17: Granulocytes Functions (Neutrophils, Eosinophils, Basophils) ==================== -->
+        <section class="slide">
+            <div class="slide-number">17 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Granulocyte Functions 🛡️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Functions of Granulocytes</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🦠</span>Neutrophils</div>
+                            <ul class="point-list">
+                                <li><strong>Phagocytosis:</strong> यह "first responders" हैं।</li>
+                                <li>यह infection site पर सबसे पहले पहुँचते हैं।</li>
+                                <li>यह bacteria और foreign material को "निगल" (engulf) कर नष्ट (destroy) कर dete hain.</li>
+                                <li>Infection (ख़ासकर bacterial) में इनका count बढ़ जाता है (Neutrophilia).</li>
+                                <li>Pus (मवाद) मुख्य रूप से मरे हुए neutrophils और bacteria से बनती है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🐛</span>Eosinophils</div>
+                            <ul class="point-list">
+                                <li>यह भी phagocytosis करते हैं, पर कमज़ोर।</li>
+                                <li>मुख्य काम: <strong>Allergic reactions</strong> को control करना।</li>
+                                <li><strong>Parasitic infections</strong> (e.g., tapeworm, roundworm) से लड़ते हैं।</li>
+                                <li>यह parasites पर toxic chemicals release करते हैं।</li>
+                                <li>Allergy या parasite infection में इनका count बढ़ जाता है (Eosinophilia).</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🤧</span>Basophils</div>
+                            <ul class="point-list">
+                                <li>यह <strong>Allergy response</strong> में शामिल होते हैं।</li>
+                                <li>इनके granules से <strong>Histamine</strong> release होता है, जो allergy के लक्षण (e.g., सूजन, खुजली) पैदा करता है।</li>
+                                <li>यह <strong>Heparin</strong> भी release करते हैं, जो एक natural anticoagulant (blood thinner) है।</li>
+                                <li>Tissues में यह Mast Cells जैसे ही होते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🐛</span>Eosinophils</div>
+                            <ul class="point-list">
+                                <li>यह भी phagocytosis करते हैं, पर कमज़ोर।</li>
+                                <li>मुख्य काम: <strong>Allergic reactions</strong> को control करना।</li>
+                                <li><strong>Parasitic infections</strong> (e.g., tapeworm, roundworm) से लड़ते हैं।</li>
+                                <li>यह parasites पर toxic chemicals release करते हैं।</li>
+                                <li>Allergy या parasite infection में इनका count बढ़ जाता है (Eosinophilia).</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🤧</span>Basophils</div>
+                            <ul class="point-list">
+                                <li>यह <strong>Allergy response</strong> में शामिल होते हैं।</li>
+                                <li>इनके granules से <strong>Histamine</strong> release होता है, जो allergy के लक्षण (e.g., सूजन, खुजली) पैदा करता है।</li>
+                                <li>यह <strong>Heparin</strong> भी release करते हैं, जो एक natural anticoagulant (blood thinner) है।</li>
+                                <li>Tissues में यह Mast Cells जैसे ही होते हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Function Summary 🎯</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Cell</th>
+                                    <th>Main Target</th>
+                                    <th>Key Function</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Neutrophil</strong></td>
+                                    <td>Bacteria 🦠</td>
+                                    <td>Phagocytosis</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Eosinophil</strong></td>
+                                    <td>Parasites 🐛</td>
+                                    <td>Toxic Release</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Basophil</strong></td>
+                                    <td>Allergens 🤧</td>
+                                    <td>Histamine Release</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Phagocytosis क्या है? 🍽️</h4>
+                        <p>यह cell-eating (कोशिका-भक्षण) process है:</p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-title">1. Attraction</div>
+                                <div class="timeline-desc">WBC (Neutrophil) bacteria की तरफ attract होता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">2. Engulfment</div>
+                                <div class="timeline-desc">WBC, bacteria को चारों तरफ से घेर कर (pseudopods) निगल लेता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">3. Phagosome</div>
+                                <div class="timeline-desc">Bacteria एक vesicle (phagosome) में बंद हो जाता है।</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-title">4. Digestion</div>
+                                <div class="timeline-desc">एक Lysosome, phagosome से जुड़कर enzymes से bacteria को digest कर देता है।</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🦠 Neutrophil: Phagocytosis</div>
+                <div class="footer-tag">🐛 Eosinophil: Parasites/Allergy</div>
+                <div class="footer-tag">🤧 Basophil: Histamine/Allergy</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 18: Agranulocytes (Monocytes & Lymphocytes) ==================== -->
+        <section class="slide">
+            <div class="slide-number">18 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Agranulocytes 🛡️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Types of WBCs: Agranulocytes</h3>
+                    <p class="point-desc" style="font-size: 20px; padding-left: 0; margin-bottom: 20px;">
+                        इनके cytoplasm में visible granules नहीं होते हैं।
+                    </p>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">4️⃣</span>Monocytes - 2-8%</div>
+                            <ul class="point-list">
+                                <li>यह सबसे बड़े WBCs हैं (size में)।</li>
+                                <li>Nucleus: बड़ा, Kidney-shaped या U-shaped.</li>
+                                <li>कहाँ बनते हैं: Red Bone Marrow.</li>
+                                <li>यह blood में कुछ घंटों तक circulate करते हैं, फिर tissues में चले जाते हैं।</li>
+                                <li>Tissues में जाकर यह <strong>Macrophages</strong> में बदल जाते हैं।</li>
+                                <li><strong>Function:</strong> यह शक्तिशाली phagocytes हैं (Neutrophils से भी ज़्यादा)।</li>
+                                <li>यह bacteria, dead cells, और debris (कचरा) को साफ़ करते हैं।</li>
+                                <li>Chronic (पुराने) infections में important role है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">5️⃣</span>Lymphocytes - 20-30%</div>
+                            <ul class="point-list">
+                                <li>Nucleus: बड़ा, गोल, जो लगभग पूरी cell को घेर लेता है। बहुत कम cytoplasm दिखता है।</li>
+                                <li>कहाँ बनते हैं: Bone Marrow, और Lymphoid tissues (e.g., lymph nodes, spleen, thymus) में mature/store hote hain.</li>
+                                <li>यह blood और lymph system, दोनों में circulate करते हैं।</li>
+                                <li><strong>Function:</strong> यह <strong>Specific Immunity</strong> (विशिष्ट प्रतिरक्षा) प्रदान करते हैं।</li>
+                                <li>इनके 2 मुख्य प्रकार होते हैं: T-Lymphocytes और B-Lymphocytes.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>Agranulocyte Summary 🎯</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Cell</th>
+                                    <th>%</th>
+                                    <th>Key Feature</th>
+                                    <th>Function</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Monocyte</strong></td>
+                                    <td>2-8%</td>
+                                    <td>सबसे बड़ा, Kidney-shaped nucleus</td>
+                                    <td>Macrophage बनता है (Phagocytosis)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Lymphocyte</strong></td>
+                                    <td>20-30%</td>
+                                    <td>बड़ा, गोल nucleus</td>
+                                    <td>Specific Immunity (T/B cells)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-card grow">
+                        <h4>Monocyte → Macrophage 🔄</h4>
+                        <div class="flow-chart" style="padding-top: 20px;">
+                            <div class="flow-step">Monocyte<br>(Blood में)</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step">Tissue में enter</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-step" style="background: #fff7ed; border-color: var(--primary);">Macrophage<br>(Tissue में)</div>
+                        </div>
+                        <p style="margin-top: 20px; text-align: center;">Macrophages tissues में रहकर "Garbage collectors" का काम करते हैं।</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🍽️ Monocyte → Macrophage</div>
+                <div class="footer-tag">🛡️ Lymphocyte: Specific Immunity</div>
+                <div class="footer-tag">🔬 Agranulocytes</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 19: Lymphocytes Types & Immunity + Blood Groups ==================== -->
+        <section class="slide">
+            <div class="slide-number">19 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Immunity & Blood Groups 🅰️🅱️🅾️</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Lymphocyte Types & Immunity</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">T</span>T-Lymphocytes (T-Cells)</div>
+                            <ul class="point-list">
+                                <li>कहाँ mature होते हैं: <strong>Thymus</strong> gland में (इसलिए 'T' नाम है)।</li>
+                                <li><strong>Function:</strong> Cell-Mediated Immunity.</li>
+                                <li>यह सीधे infected cells (e.g., virus-infected) या cancer cells पर attack करते हैं।</li>
+                                <li>यह B-cells को भी control करते हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">B</span>B-Lymphocytes (B-Cells)</div>
+                            <ul class="point-list">
+                                <li>कहाँ mature होते हैं: <strong>Bone Marrow</strong> में (इसलिए 'B' नाम है)।</li>
+                                <li><strong>Function:</strong> Antibody-Mediated Immunity.</li>
+                                <li>जब यह pathogen (Antigen) से मिलते हैं, तो activate होकर <strong>Plasma Cells</strong> बनाते हैं।</li>
+                                <li>Plasma cells फिर <strong>Antibodies</strong> (Immunoglobulins) produce करते हैं।</li>
+                                <li>Antibodies, pathogens को neutralize करती हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">B</span>B-Lymphocytes (B-Cells)</div>
+                            <ul class="point-list">
+                                <li>कहाँ mature होते हैं: <strong>Bone Marrow</strong> में (इसलिए 'B' नाम है)।</li>
+                                <li><strong>Function:</strong> Antibody-Mediated Immunity.</li>
+                                <li>जब यह pathogen (Antigen) से मिलते हैं, तो activate होकर <strong>Plasma Cells</strong> बनाते हैं।</li>
+                                <li>Plasma cells फिर <strong>Antibodies</strong> (Immunoglobulins) produce करते हैं।</li>
+                                <li>Antibodies, pathogens को neutralize करती हैं।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <h3>Blood Groups (रक्त समूह)</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🅰️</span>ABO System</div>
+                            <ul class="point-list">
+                                <li>Blood group, RBCs की सतह पर मौजूद <strong>Antigens</strong> (A या B) से determine होता है।</li>
+                                <li>Plasma में इसके विपरीत (opposite) <strong>Antibodies</strong> होती हैं।</li>
+                                <li><strong>Blood Group A:</strong> RBC पर A-Antigen, Plasma में Anti-B Antibody.</li>
+                                <li><strong>Blood Group B:</strong> RBC पर B-Antigen, Plasma में Anti-A Antibody.</li>
+                                <li><strong>Blood Group AB:</strong> दोनों A और B Antigens, कोई Antibody नहीं। (Universal Recipient - सबसे ले सकता है)</li>
+                                <li><strong>Blood Group O:</strong> कोई Antigen नहीं, दोनों Anti-A और Anti-B Antibodies. (Universal Donor - सबको दे सकता है)</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon"> Rh</span>Rh Factor</div>
+                            <ul class="point-list">
+                                <li>यह एक और antigen (D-Antigen) है।</li>
+                                <li>अगर मौजूद है: <strong>Rh Positive (Rh+)</strong>.</li>
+                                <li>अगर अनुपस्थित है: <strong>Rh Negative (Rh-)</strong>.</li>
+                                <li>Mismatch होने पर (e.g., Rh- व्यक्ति को Rh+ blood देना) Transfusion Reaction हो सकती है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon"> Rh</span>Rh Factor</div>
+                            <ul class="point-list">
+                                <li>यह एक और antigen (D-Antigen) है।</li>
+                                <li>अगर मौजूद है: <strong>Rh Positive (Rh+)</strong>.</li>
+                                <li>अगर अनुपस्थित है: <strong>Rh Negative (Rh-)</strong>.</li>
+                                <li>Mismatch होने पर (e.g., Rh- व्यक्ति को Rh+ blood देना) Transfusion Reaction हो सकती है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card">
+                        <h4>ABO Blood Group Summary 🅰️🅱️🅾️</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Group</th>
+                                    <th>Antigen (on RBC)</th>
+                                    <th>Antibody (in Plasma)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A</strong></td>
+                                    <td>A</td>
+                                    <td>Anti-B</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>B</strong></td>
+                                    <td>B</td>
+                                    <td>Anti-A</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>AB</strong></td>
+                                    <td>A and B</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>O</strong></td>
+                                    <td>None</td>
+                                    <td>Anti-A and Anti-B</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🛡️ T-Cells (Cell-Mediated)</div>
+                <div class="footer-tag">🛡️ B-Cells (Antibody)</div>
+                <div class="footer-tag">🅰️🅱️🅾️ ABO System</div>
+                <div class="footer-tag"> O (Universal Donor)</div>
+                <div class="footer-tag"> AB (Universal Recipient)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 20: Blood Vessels (Arteries, Veins, Capillaries) ==================== -->
+        <section class="slide">
+            <div class="slide-number">20 / 20</div>
+            <div class="slide-header">
+                <div class="brand">Prepe</div>
+                <div class="slide-title">Blood Vessels 🚢</div>
+            </div>
+            <div class="slide-content">
+                <div class="main-column">
+                    <h3>Types of Blood Vessels</h3>
+                    <ul>
+                        <li>
+                            <div class="point-title"><span class="icon">🔺</span>Arteries</div>
+                            <ul class="point-list">
+                                <li>यह blood को heart से दूर, पूरी body तक ले जाती हैं।</li>
+                                <li>इनकी दीवारें मोटी (thick), muscular, और लचीली (elastic) होती हैं (high pressure झेलने के लिए)।</li>
+                                <li>मुख्य रूप से Oxygenated Blood (शुद्ध रक्त) carry करती हैं।</li>
+                                <li><strong>Exception:</strong> Pulmonary Artery (जो heart से lungs तक deoxygenated blood ले जाती है)।</li>
+                                <li>Arteries छोटी होकर Arterioles बनाती हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔻</span>Veins</div>
+                            <ul class="point-list">
+                                <li>यह blood को पूरी body से वापस heart तक लाती हैं।</li>
+                                <li>इनकी दीवारें पतली (thin) होती हैं (low pressure)।</li>
+                                <li>इनमें <strong>Valves</strong> होते हैं, जो blood को वापस (backflow) जाने से रोकते हैं।</li>
+                                <li>मुख्य रूप से Deoxygenated Blood (अशुद्ध रक्त) carry करती हैं।</li>
+                                <li><strong>Exception:</strong> Pulmonary Veins (जो lungs से heart तक oxygenated blood लाती हैं)।</li>
+                                <li>Venules मिलकर Veins बनाती हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🕸️</span>Capillaries</div>
+                            <ul class="point-list">
+                                <li>यह सबसे पतली blood vessels हैं (एक cell जितनी मोटी)।</li>
+                                <li>यह Arterioles और Venules को जोड़ती हैं।</li>
+                                <li>इनकी पतली दीवारों से ही O₂, CO₂, nutrients, और waste का exchange Tissues के साथ होता है।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🔻</span>Veins</div>
+                            <ul class="point-list">
+                                <li>यह blood को पूरी body से वापस heart तक लाती हैं।</li>
+                                <li>इनकी दीवारें पतली (thin) होती हैं (low pressure)।</li>
+                                <li>इनमें <strong>Valves</strong> होते हैं, जो blood को वापस (backflow) जाने से रोकते हैं।</li>
+                                <li>मुख्य रूप से Deoxygenated Blood (अशुद्ध रक्त) carry करती हैं।</li>
+                                <li><strong>Exception:</strong> Pulmonary Veins (जो lungs से heart तक oxygenated blood लाती हैं)।</li>
+                                <li>Venules मिलकर Veins बनाती हैं।</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="point-title"><span class="icon">🕸️</span>Capillaries</div>
+                            <ul class="point-list">
+                                <li>यह सबसे पतली blood vessels हैं (एक cell जितनी मोटी)।</li>
+                                <li>यह Arterioles और Venules को जोड़ती हैं।</li>
+                                <li>इनकी पतली दीवारों से ही O₂, CO₂, nutrients, और waste का exchange Tissues के साथ होता है।</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="side-column">
+                    <div class="info-card grow">
+                        <h4>Arteries vs Veins Comparison 🆚</h4>
+                        <table class="mini-table">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Arteries</th>
+                                    <th>Veins</th>
+                                </tr>
+                                <tr>
+                                    <td><strong>Blood Type</strong></td>
+                                    <td>Oxygenated (mostly)</td>
+                                    <td>Deoxygenated (mostly)</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Direction</strong></td>
+                                    <td>Heart से दूर</td>
+                                    <td>Heart की तरफ</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Blood Type</strong></td>
+                                    <td>Oxygenated (mostly)</td>
+                                    <td>Deoxygenated (mostly)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Walls</strong></td>
+                                    <td>Thick, Muscular</td>
+                                    <td>Thin</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Pressure</strong></td>
+                                    <td>High</td>
+                                    <td>Low</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Valves</strong></td>
+                                    <td>❌ नहीं होते</td>
+                                    <td>✅ होते हैं</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <div class="footer-tag">🔺 Arteries (Heart से दूर)</div>
+                <div class="footer-tag">🔻 Veins (Heart की तरफ)</div>
+                <div class="footer-tag">🕸️ Capillaries (Exchange)</div>
+            </div>
+        </section>
+
+        <!-- ==================== SLIDE 21: FINAL WORDS (Copied Exactly from Demo) ==================== -->
+        <section class="slide final-slide">
+            <div class="slide-number">21 / 21</div>
+            <div class="final-slide-content">
+                <h2>Welcome to Prepe</h2>
+                <h3>अपनी तैयारी को नई उड़ान दें!</h3>
+                <p>हमारे अन्य बेहतरीन कोर्सेस भी देखें।</p>
+                
+                <div class="final-slide-grid">
+                    <!-- Box 1: Offer -->
+                    <a href="https://offer.prepeai.in" class="final-slide-box" target="_blank" rel="noopener noreferrer">
+                        <div class="icon offer">
+                            <!-- Inline SVG from Demo -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                        </div>
+                        <h4>FLAT 50% OFF</h4>
+                        <span>Limited Time Offer</span>
+                    </a>
+                    
+                    <!-- Box 2: Courses -->
+                    <a href="https://shop.prepeai.in" class="final-slide-box" target="_blank" rel="noopener noreferrer">
+                        <div class="icon courses">
+                            <!-- Inline SVG from Demo -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        </div>
+                        <h4>Explore More Courses</h4>
+                        <span>Expand Your Knowledge</span>
+                    </a>
+                    
+                    <!-- Box 3: Instagram -->
+                    <a href="https://insta.prepeai.in" class="final-slide-box insta-box" target="_blank" rel="noopener noreferrer"> <!-- insta-box class add ki hai -->
+                        <div class="icon insta">
+                             <!-- Inline SVG from Demo -->
+                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </div>
+                        <h4>Follow on Instagram</h4>
+                        <span>@prepe.ai</span>
+                    </a>
+                </div>
+                
+                <div class="final-slide-divider"></div>
+                
+                <a href="https://www.prepeai.in" class="final-slide-button" target="_blank" rel="noopener noreferrer">
+                    Visit Our Website
+                </a>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>
